@@ -1,0 +1,4 @@
+interface:
+  display_name: "Herdr Fleet"
+  short_description: "Summarize Herdr agents and flag work needing attention"
+  default_prompt: "Use $herdr-fleet to summarize active work and flag agents waiting for me."

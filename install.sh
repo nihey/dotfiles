@@ -37,7 +37,7 @@ for src in "$DOTFILES_DIR"/bin/*; do
     [ -f "$src" ] || continue
     name="$(basename "$src")"
     case "$name" in
-        test_*|*.pyc|*.md|bw-profile) continue ;;
+        test_*|*.pyc|*.md|bw-profile|herdr-fleet) continue ;;
     esac
     dest="$BIN_DEST/$name"
     if [ -e "$dest" ] && [ ! -L "$dest" ]; then
@@ -47,6 +47,8 @@ for src in "$DOTFILES_DIR"/bin/*; do
     chmod +x "$src"
     ln -sfv "$src" "$dest"
 done
+
+"$DOTFILES_DIR/install-herdr-fleet.sh"
 
 # Named Bitwarden CLI wrappers. Server URLs are prompted and stored only
 # under ~/.config/bw-<profile>/ (untracked).
